@@ -5,8 +5,8 @@ definition of done. Mark the current milestone below.
 
 **Current milestone:** M5-core (standalone Go matching engine, no Kafka)
 
-**Order of work:** M5-core first (Go), then M0 → M4 (Java), then the rest of M5 (Kafka,
-protobuf, snapshots) to connect the two, then M6 onward.
+**Order of work:** M5-core first (Go), then M1 → M4 (Java; the M0 setup is already in place),
+then the rest of M5 (Kafka, protobuf, snapshots) to connect the two, then M6 onward.
 
 ## Definition of done (every milestone)
 - [ ] Tests green, output shown, including at least one concurrency or failure test
