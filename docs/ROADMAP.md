@@ -3,7 +3,10 @@
 Work one milestone at a time. Don't start the next until the current one meets the
 definition of done. Mark the current milestone below.
 
-**Current milestone:** M0
+**Current milestone:** M5-core (standalone Go matching engine, no Kafka)
+
+**Order of work:** M5-core first (Go), then M1 → M4 (Java; the M0 setup is already in place),
+then the rest of M5 (Kafka, protobuf, snapshots) to connect the two, then M6 onward.
 
 ## Definition of done (every milestone)
 - [ ] Tests green, output shown, including at least one concurrency or failure test
@@ -59,7 +62,24 @@ Claude may generate most of this.
 
 **Milestone result:** the Java core is a complete project on its own. Safe stopping point.
 
-## M5 – Go exchange
+## M5-core – Standalone Go matching engine (do this first)
+No Kafka, no protobuf, no Docker, no Java. Just Go and its standard library.
+- Go module in `exchange/`; Go basics as needed (modules, testing, goroutines, channels)
+- Order book: price levels with FIFO queues, price-time priority; int64 ticks and lots
+- LIMIT, MARKET, IOC; cancel; partial fills; execution reports
+- Table-driven tests for every order type and edge case (empty book, crossing many levels,
+  self-cancel, cancel of a filled order)
+- Engine: one goroutine per symbol owning its book; commands and results over channels;
+  graceful shutdown with `context`
+- Baseline: same engine behind one global `sync.Mutex`
+- Benchmarks at `-cpu=1,2,4,8,16`, `-benchmem`; pprof CPU profile + flame graph
+- `go test -race ./...` clean; one fuzz test (`go test -fuzz`) asserting the book never crosses
+  and quantity is conserved
+- README section: design, how to run, real benchmark numbers and chart
+
+**Done when:** all of the above passes, and I can explain why the goroutine version scales.
+
+## M5 – Go exchange (connect to the platform)
 - Protobuf contracts in `contracts/`, buf lint + breaking-change check in CI
 - Per-symbol goroutine order books; price-time priority; LIMIT/MARKET/IOC; cancel
 - Consume `orders.commands`, produce `executions` + `marketdata.l2`
