@@ -725,6 +725,32 @@ gh run watch <run-id> --exit-status
 
 Expect both `check` and `compose` to succeed.
 
+## What each file does
+
+Gradle builds and tests, Spring runs the app, Compose provides local services, and GitHub
+Actions checks each change.
+
+| File | What it does |
+|---|---|
+| `settings.gradle.kts` | Names the project and lists its modules |
+| `order-service/build.gradle.kts` | Sets Java 21, libraries and test behaviour |
+| `gradlew`, `gradlew.bat` | Run Gradle on macOS/Linux or Windows without installing it |
+| `gradle/wrapper/` (`.jar`, `.properties`) | Download the Gradle version the project specifies |
+| `OrderServiceApplication.java` | The `main` method that starts Spring |
+| `application.properties` | Settings that always apply; currently the app name |
+| `application-local.properties` | Compose database login, used only with the `local` profile |
+| `package-info.java` (three) | Describe `domain`, `application` and `adapters`, and keep those folders in Git |
+| `TestcontainersConfiguration.java` | Starts a temporary Postgres and connects Spring to it |
+| `PostgresIntegrationTest.java` | Base class so database tests share that setup |
+| `DatabaseIntegrationTest.java` | Checks the app can query Postgres 18 |
+| `DatabaseUnavailableStartupTest.java` | Checks the app will not start without a database |
+| `deploy/compose.yaml` | Defines Postgres, Redpanda and Redis |
+| `compose.yaml` | Includes that file, so Compose works from the root |
+| `.github/workflows/ci.yml` | Runs the tests and starts the Compose stack |
+| `.gitignore` | Keeps build output, editor files and secrets out of Git |
+| `.gitattributes` | Keeps script line endings correct and treats `.jar` files as binary |
+| `.gitkeep` | Lets Git keep an otherwise empty folder |
+
 ## Done when
 
 - [ ] `./gradlew check` passes with two tests

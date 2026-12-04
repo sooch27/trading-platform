@@ -6,7 +6,7 @@ A brokerage trading platform built as a learning and portfolio project: order ma
 double-entry ledger in Java, an exchange and market data gateway in Go, Kafka between them.
 
 **Status:** the M0 setup (Java skeleton, local stack, CI) is in place. The current milestone is
-M5-core, a standalone Go matching engine. There is no trading functionality yet. See
+M1, the Java ledger. There is no trading functionality yet. See
 [the roadmap](docs/ROADMAP.md).
 
 To rebuild this setup from scratch, follow the [M0 setup guide](docs/guides/m0-setup.md).
