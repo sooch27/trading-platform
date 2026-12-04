@@ -7,6 +7,8 @@ double-entry ledger in Java, an exchange and market data gateway in Go, Kafka be
 
 **Status:** M0 (setup). There is no trading functionality yet. See [the roadmap](docs/ROADMAP.md).
 
+To rebuild this setup from scratch, follow the [M0 setup guide](docs/guides/m0-setup.md).
+
 ## Requirements
 
 - JDK 21
