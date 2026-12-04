@@ -1,0 +1,4 @@
+# Benchmark and profile output
+out/
+*.test
+*.prof
