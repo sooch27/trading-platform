@@ -1,0 +1,4 @@
+# Lets `docker compose up -d` work from the repo root. Services live in deploy/.
+name: trading-platform
+include:
+  - deploy/compose.yaml
