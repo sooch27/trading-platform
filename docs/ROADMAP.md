@@ -3,10 +3,11 @@
 Work one milestone at a time. Don't start the next until the current one meets the
 definition of done. Mark the current milestone below.
 
-**Current milestone:** M5-core (standalone Go matching engine, no Kafka)
+**Current milestone:** M1 (ledger)
 
-**Order of work:** M5-core first (Go), then M1 → M4 (Java; the M0 setup is already in place),
-then the rest of M5 (Kafka, protobuf, snapshots) to connect the two, then M6 onward.
+**Order of work:** M1 → M4 (Java), then M5-core (Go), then the rest of M5 (Kafka, protobuf,
+snapshots) to connect the two, then M6 onward. A Java and distributed systems refresher is the
+priority; Go comes after.
 
 ## Definition of done (every milestone)
 - [ ] Tests green, output shown, including at least one concurrency or failure test
@@ -62,7 +63,7 @@ Claude may generate most of this.
 
 **Milestone result:** the Java core is a complete project on its own. Safe stopping point.
 
-## M5-core – Standalone Go matching engine (do this first)
+## M5-core – Standalone Go matching engine
 No Kafka, no protobuf, no Docker, no Java. Just Go and its standard library.
 - Go module in `exchange/`; Go basics as needed (modules, testing, goroutines, channels)
 - Order book: price levels with FIFO queues, price-time priority; int64 ticks and lots
