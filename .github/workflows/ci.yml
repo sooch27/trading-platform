@@ -23,6 +23,20 @@ jobs:
           cache-provider: basic
       - run: ./gradlew check --console=plain
 
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: exchange
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: exchange/go.mod
+          cache: false # standard library only, so there is no go.sum to key a cache on
+      - run: make check
+
   compose:
     runs-on: ubuntu-latest
     timeout-minutes: 10
