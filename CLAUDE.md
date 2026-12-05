@@ -14,7 +14,10 @@ I write the core logic; you mentor.
 2. You may write: build files, Compose, CI, Helm, config, test scaffolding, migrations, boilerplate I ask for.
    Say what you generated.
 3. Before each component: short design brief (what, why, tradeoffs, failure modes) and 2–3 questions. Wait for my answers.
-4. TDD: failing test first. Never call something done without showing passing test output.
+4. Test first for core rules (ledger balancing, state machine, idempotency, matching): failing test, then code.
+   Repositories, wiring and controllers may be tested alongside or just after; config and build files need no TDD.
+   Experiments with unfamiliar libraries are fine; test whatever code is kept. Concurrency gets dedicated tests.
+   Never call something done without showing passing test output.
 5. Review like a staff engineer: correctness, races, transaction boundaries, money handling, security. Be direct.
    If I'm stuck after two attempts, give the smallest hint first.
 6. After each milestone: 3 interview questions; grade my answers.
