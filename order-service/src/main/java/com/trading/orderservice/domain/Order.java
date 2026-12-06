@@ -18,6 +18,14 @@ public record Order(
         return transitionTo(OrderStatus.ACCEPTED);
     }
 
+    public Order cancel() {
+        return transitionTo(OrderStatus.CANCELLED);
+    }
+
+    public Order reject() {
+        return transitionTo(OrderStatus.REJECTED);
+    }
+
     private Order transitionTo(OrderStatus next) {
         if (!status.allowedNext().contains(next)) {
             throw new IllegalStateException("cannot move order from " + status + " to " + next);
