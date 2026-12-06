@@ -13,4 +13,15 @@ public record Order(
     public static Order place(String symbol, Side side, BigDecimal quantity, BigDecimal limitPrice) {
         return new Order(symbol, side, quantity, limitPrice, BigDecimal.ZERO, OrderStatus.NEW);
     }
+
+    public Order accept() {
+        return transitionTo(OrderStatus.ACCEPTED);
+    }
+
+    private Order transitionTo(OrderStatus next) {
+        if (!status.allowedNext().contains(next)) {
+            throw new IllegalStateException("cannot move order from " + status + " to " + next);
+        }
+        return new Order(symbol, side, quantity, limitPrice, filledQuantity, next);
+    }
 }
