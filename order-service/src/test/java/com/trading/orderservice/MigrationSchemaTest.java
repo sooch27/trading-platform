@@ -52,6 +52,12 @@ class MigrationSchemaTest extends PostgresIntegrationTest {
     }
 
     @Test
+    void rejectsFilledQuantityWithMoreThanEightDecimals() {
+        assertThatThrownBy(() -> insertOrder(UUID.randomUUID(), "1", "100.00", "0.123456789"))
+                .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
     void rejectsOverfilledOrder() {
         assertThatThrownBy(() -> insertOrder(UUID.randomUUID(), "1", "100.00", "2"))
                 .isInstanceOf(DataIntegrityViolationException.class);

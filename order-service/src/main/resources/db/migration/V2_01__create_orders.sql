@@ -14,6 +14,7 @@ CREATE TABLE orders (
     CONSTRAINT orders_quantity_scale CHECK (scale(quantity) <= 8),
     CONSTRAINT orders_price_pos    CHECK (limit_price > 0),
     CONSTRAINT orders_price_scale  CHECK (scale(limit_price) <= 2),
-    CONSTRAINT orders_filled_range CHECK (filled_quantity >= 0 AND filled_quantity <= quantity)
+    CONSTRAINT orders_filled_range CHECK (filled_quantity >= 0 AND filled_quantity <= quantity),
+    CONSTRAINT orders_filled_scale CHECK (scale(filled_quantity) <= 8)
 );
 CREATE INDEX orders_account_created_idx ON orders (account_id, created_at DESC);
