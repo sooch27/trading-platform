@@ -7,5 +7,5 @@ core logic; the assistant mentors, reviews, and may generate scaffolding.
 |---|---|---|
 | M0 | Gradle build and wrapper, Spring Boot application class, empty package structure, integration test base class and two tests, Compose files, `local` profile, GitHub Actions workflow, `.gitignore`, README, this file, the [setup guide](docs/guides/m0-setup.md), the draft of [ADR 0001](docs/adr/0001-java-and-spring-boot-versions.md), the improved answers in the [M0 interview notes](docs/interviews/m0-interview.md) | My answers in the interview notes |
 | M1 | Interview note files for M1 to M4 and the improved answers in [M1](docs/interviews/m1-interview.md) | My answers in the interview notes |
-| M5-core | Go module and package layout, package doc comments, empty test files, benchmark harness, Makefile, `exchange/.gitignore` | |
+| M5-core | Go module and package layout, package doc comments, empty test files, benchmark harness, Makefile, `exchange/.gitignore`, the Go CI job, the improved answers and trade design decision in the [M5 interview notes](docs/interviews/m5-interview.md) | My answers in the interview notes |
 | Planning | The M5-core section of the [roadmap](docs/ROADMAP.md) and edits to the order of work | |
