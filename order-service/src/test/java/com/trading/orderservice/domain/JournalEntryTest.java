@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -12,8 +13,8 @@ import org.junit.jupiter.api.Test;
 public class JournalEntryTest {
    
     private static final Asset USD =    new Asset("USD", 2);     // your asset type, scale 2
-    private static final AccountId AVAILABLE = new AccountId("customer-1:USD:available");
-    private static final AccountId  HELD =new AccountId("customer-1:USD:held");
+    private static final AccountId AVAILABLE = new AccountId(UUID.randomUUID());
+    private static final AccountId  HELD =new AccountId(UUID.randomUUID());
 
     private static Posting posting(AccountId account, Asset asset, String amount) {
         return new Posting(account, asset, new BigDecimal(amount));
@@ -55,8 +56,8 @@ public class JournalEntryTest {
     @Test
     void acceptsBalancedTransferOfDifferentAssets() {
         Asset EUR = new Asset("EUR", 2);
-        AccountId EUR_AVAILABLE = new AccountId("customer-1:EUR:available");
-        AccountId EUR_HELD = new AccountId("customer-1:EUR:held");
+        AccountId EUR_AVAILABLE = new AccountId(UUID.randomUUID());
+        AccountId EUR_HELD = new AccountId(UUID.randomUUID());
 
         Posting usdOut = posting(AVAILABLE, USD, "-100.00");
         Posting usdIn = posting(HELD, USD, "100.00");
@@ -72,7 +73,7 @@ public class JournalEntryTest {
     @Test
     void rejectsEntryWhereDifferentAssetsCancelOnlyAsNumbers() {
     Asset btc = new Asset("BTC", 8);
-    AccountId btcHeld = new AccountId("customer-1:BTC:held");
+    AccountId btcHeld = new AccountId(UUID.randomUUID());
 
     Posting usdOut = posting(AVAILABLE, USD, "-100.00");
     Posting btcIn = posting(btcHeld, btc, "100.00000000");
@@ -86,7 +87,7 @@ public class JournalEntryTest {
     // more than two postings are allowed as long as they balance for each asset
     @Test
     void acceptsThreePostingsThatBalance() {
-        AccountId other = new AccountId("customer-1:USD:other");
+        AccountId other = new AccountId(UUID.randomUUID());
         Posting out = posting(AVAILABLE, USD, "-100.00");
         Posting firstIn = posting(HELD, USD, "60.00");
         Posting secondIn = posting(other, USD, "40.00");
