@@ -1,8 +1,11 @@
 package com.trading.orderservice.domain;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 public record Order(
+        OrderId id,
+        AccountId accountId,
         String symbol,
         Side side,
         BigDecimal quantity,
@@ -10,8 +13,14 @@ public record Order(
         BigDecimal filledQuantity,
         OrderStatus status) {
 
-    public static Order place(String symbol, Side side, BigDecimal quantity, BigDecimal limitPrice) {
-        return new Order(symbol, side, quantity, limitPrice, BigDecimal.ZERO, OrderStatus.NEW);
+    public Order {
+        Objects.requireNonNull(id, "Order id cannot be null");
+        Objects.requireNonNull(accountId, "Order account cannot be null");
+    }
+
+    public static Order place(
+            OrderId id, AccountId accountId, String symbol, Side side, BigDecimal quantity, BigDecimal limitPrice) {
+        return new Order(id, accountId, symbol, side, quantity, limitPrice, BigDecimal.ZERO, OrderStatus.NEW);
     }
 
     public Order accept() {
@@ -30,6 +39,6 @@ public record Order(
         if (!status.allowedNext().contains(next)) {
             throw new IllegalStateException("cannot move order from " + status + " to " + next);
         }
-        return new Order(symbol, side, quantity, limitPrice, filledQuantity, next);
+        return new Order(id, accountId, symbol, side, quantity, limitPrice, filledQuantity, next);
     }
 }

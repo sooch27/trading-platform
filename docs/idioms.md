@@ -17,6 +17,9 @@ Format: **idiom** (what to do) / *avoid* (the habit it replaces) / where it show
 - **Immutable domain object: a transition returns a new instance** (`Order.cancel()`) / *avoid* mutating setters; see ADR 0005.
 - **Throw `IllegalStateException` for an illegal transition** (ADR 0002) / *avoid* returning boolean or null.
 - **Generate IDs in the domain** (`OrderId` wrapping `UUID`) / *avoid* letting the DB assign them before the object exists.
+- **`Objects.requireNonNull(x, "msg")` in the compact constructor** (`OrderId`, `Order`) / *avoid* `if (x == null) throw new NullPointerException(...)`.
+- **Static factory on the id type (`OrderId.newId()`), the id passed *into* `Order.place`** so tests stay deterministic / *avoid* calling `UUID.randomUUID()` inside the domain object.
+- **`static final SecureRandom` shared** (it is thread-safe) / *avoid* `new SecureRandom()` per call.
 - **AssertJ `assertThatThrownBy(...).isInstanceOf(...)`; `usingRecursiveComparison().ignoringFields(...)`** / *avoid* `@Test(expected=...)`, `try/fail/catch`.
 
 ### M3 – Risk
