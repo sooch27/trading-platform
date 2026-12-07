@@ -1,5 +1,6 @@
 package com.trading.orderservice.adapters.persistence;
 
+import com.trading.orderservice.application.DuplicateOrderException;
 import com.trading.orderservice.application.OptimisticLockException;
 import com.trading.orderservice.application.OrderRepository;
 import com.trading.orderservice.application.Versioned;
@@ -12,6 +13,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -26,19 +28,24 @@ class JdbcOrderRepository implements OrderRepository {
 
     @Override
     public void insert(Order o) {
-        jdbc.sql("""
-                INSERT INTO orders (id, account_id, symbol, side, quantity, limit_price, filled_quantity, status)
-                VALUES (:id, :accountId, :symbol, :side, :quantity, :limitPrice, :filled, :status)
-                """)
-                .param("id", o.id().value())
-                .param("accountId", o.accountId().value())
-                .param("symbol", o.symbol())
-                .param("side", o.side().name())
-                .param("quantity", o.quantity())
-                .param("limitPrice", o.limitPrice())
-                .param("filled", o.filledQuantity())
-                .param("status", o.status().name())
-                .update();
+        try {
+            jdbc.sql("""
+                    INSERT INTO orders (id, account_id, symbol, side, quantity, limit_price, filled_quantity, status)
+                    VALUES (:id, :accountId, :symbol, :side, :quantity, :limitPrice, :filled, :status)
+                    """)
+                    .param("id", o.id().value())
+                    .param("accountId", o.accountId().value())
+                    .param("symbol", o.symbol())
+                    .param("side", o.side().name())
+                    .param("quantity", o.quantity())
+                    .param("limitPrice", o.limitPrice())
+                    .param("filled", o.filledQuantity())
+                    .param("status", o.status().name())
+                    .update();
+        } catch (DuplicateKeyException e) {
+            // The primary key is the only unique constraint on orders.
+            throw new DuplicateOrderException("order " + o.id().value() + " already exists", e);
+        }
     }
 
     @Override

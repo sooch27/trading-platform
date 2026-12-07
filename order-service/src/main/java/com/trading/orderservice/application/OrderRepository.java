@@ -6,7 +6,7 @@ import java.util.Optional;
 
 public interface OrderRepository {
 
-    /** Stores a new order at version 0. Throws {@code DuplicateKeyException} if the id exists. */
+    /** Stores a new order at version 0. Throws {@link DuplicateOrderException} if the id exists. */
     void insert(Order order);
 
     Optional<Versioned<Order>> find(OrderId id);

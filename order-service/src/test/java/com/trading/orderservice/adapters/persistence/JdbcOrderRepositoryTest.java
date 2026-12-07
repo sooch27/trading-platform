@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.trading.orderservice.PostgresIntegrationTest;
+import com.trading.orderservice.application.DuplicateOrderException;
 import com.trading.orderservice.application.OptimisticLockException;
 import com.trading.orderservice.application.OrderRepository;
 import com.trading.orderservice.application.Versioned;
@@ -16,7 +17,6 @@ import java.math.BigDecimal;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DuplicateKeyException;
 
 class JdbcOrderRepositoryTest extends PostgresIntegrationTest {
 
@@ -49,7 +49,7 @@ class JdbcOrderRepositoryTest extends PostgresIntegrationTest {
         Order order = newOrder();
         orders.insert(order);
 
-        assertThatThrownBy(() -> orders.insert(order)).isInstanceOf(DuplicateKeyException.class);
+        assertThatThrownBy(() -> orders.insert(order)).isInstanceOf(DuplicateOrderException.class);
     }
 
     @Test

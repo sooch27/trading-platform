@@ -28,8 +28,9 @@ transitions, so a save must detect that the order changed since it was loaded.
    wrapper such as `Versioned<Order>(order, version)` and saves with
    `UPDATE ... WHERE id = ? AND version = ?`. Zero rows updated means a concurrent
    change; the adapter throws an optimistic-lock exception (ADR 0005).
-5. **The unique primary key on `id` is the enforcement** when a retried request reuses
-   an id; no check-then-insert in code.
+5. **The primary key on `id` prevents storing one order twice.** It does not handle client
+   retries, because each request gets a new id. Retries are handled by the unique
+   `(account_id, idempotency_key)`; no check-then-insert in code.
 
 ## Consequences
 
