@@ -26,6 +26,14 @@ public record Asset(String code, int scale) {
         }
     }
 
+    public static Asset of(String code) {
+    return switch (code) {
+        case "USD", "EUR" -> new Asset(code, 2);
+        case "BTC" -> new Asset(code, 8);
+        default -> throw new IllegalArgumentException("Unsupported asset code");
+    };
+}
+
 
 
 
