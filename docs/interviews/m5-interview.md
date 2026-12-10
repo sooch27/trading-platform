@@ -17,7 +17,16 @@ My answers are recorded as I wrote them. Improved answers are written by Claude 
 integers are exact and enough. `BigDecimal` stays in the Java services, with conversion at the
 boundary.
 
-*The bug prevented and the cost are still to be answered.*
+**My answer on the bug and the cost**
+
+> overflow, not much, right?
+
+**Improved answer**
+
+Named types prevent mixing up price and quantity, for example by swapping two arguments or adding
+one to the other. They do not prevent overflow: a `Price` wraps silently, as an `int64` does. You
+were right about the cost: there is none at run time, only an explicit conversion where the two
+are combined.
 
 ### 2. Is a trade the same as an execution report? If an incoming order matches two resting orders, what comes out, and who needs each item?
 
@@ -38,3 +47,8 @@ report messages can be derived when Kafka is added.
 **My answer**
 
 Not answered yet.
+
+**Follow-up:** why is it a bug in the engine step if the caller holds a pointer to an order and
+reads its remaining quantity?
+
+> idk
