@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -27,7 +29,7 @@ public class LedgerServiceTest {
    private final UUID storedId = UUID.randomUUID();
    private final List<JournalEntry> appended = new ArrayList<>();
 
-   private final JournalEntryRepository entries = entry -> {
+   private final JournalEntryRepository entries = (entry, orderId) -> {
     appended.add(entry);
     return storedId;
    };
@@ -58,9 +60,20 @@ public class LedgerServiceTest {
 
 
    private LedgerService serviceKnowing(LedgerAccount... known) {
-    LedgerAccountRepository accounts = ids -> Arrays.stream(known)
-        .filter(account -> ids.contains(account.id()))
-        .collect(Collectors.toMap(LedgerAccount::id, Function.identity()));
+    var accounts = new LedgerAccountRepository() {
+        @Override
+        public Map<AccountId, LedgerAccount> findByIds(Set<AccountId> ids) {
+            return Arrays.stream(known)
+                    .filter(account -> ids.contains(account.id()))
+                    .collect(Collectors.toMap(LedgerAccount::id, Function.identity()));
+        }
+
+        // Posting never locks; holds do. Fail loudly if that changes.
+        @Override
+        public LedgerAccount lock(AccountId id) {
+            throw new UnsupportedOperationException("post() should not lock accounts");
+        }
+    };
     return new LedgerService(accounts, entries);
    }
 

@@ -12,7 +12,11 @@ public interface JournalEntryRepository {
      *
      * @return the id assigned to the stored entry
      */
-    UUID append(JournalEntry entry);
+    UUID append(JournalEntry entry, UUID orderId);
+
+    default UUID append(JournalEntry entry) {
+        return append(entry, null); 
+    }
 
     
 }
