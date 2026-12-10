@@ -23,10 +23,10 @@ class JdbcJournalEntryRepository implements JournalEntryRepository {
     // joined (REQUIRED is the default), so later writes can commit together with this.
     @Override
     @Transactional
-    public UUID append(JournalEntry entry) {
+    public UUID append(JournalEntry entry, UUID orderId) {
         var entryId = UUID.randomUUID();
-        jdbc.sql("INSERT INTO journal_entry (id) VALUES (?)")
-                .param(entryId)
+        jdbc.sql("INSERT INTO journal_entry (id, order_id) VALUES (?, ?)")
+                .params(entryId, orderId)
                 .update();
 
         for (var posting : entry.postings()) {
@@ -40,5 +40,11 @@ class JdbcJournalEntryRepository implements JournalEntryRepository {
         jdbc.sql("INSERT INTO posting (entry_id, account_id, asset, amount) VALUES (?, ?, ?, ?)")
                 .params(entryId, posting.account().value(), posting.asset().code(), posting.amount())
                 .update(); 
+    }
+
+    @Override
+    @Transactional
+    public UUID append(JournalEntry entry) {
+        return append(entry, null);
     }
 }

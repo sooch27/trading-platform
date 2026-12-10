@@ -9,7 +9,10 @@ import java.util.stream.Collectors;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.trading.orderservice.application.AccountNotFoundException;
 import com.trading.orderservice.application.LedgerAccountRepository;
 import com.trading.orderservice.domain.AccountId;
 import com.trading.orderservice.domain.AccountOwner;
@@ -49,6 +52,20 @@ public class JdbcLedgerAccountRepository implements LedgerAccountRepository {
         .collect(Collectors.toMap(LedgerAccount::id, Function.identity()));
     }
 
+    @Override
+    @Transactional(propagation = Propagation.MANDATORY)
+    public LedgerAccount lock(AccountId id) {
+        return jdbc.sql("""
+                SELECT id, owner_type, customer_id, asset, purpose
+                FROM ledger_account
+                WHERE id = ?
+                FOR NO KEY UPDATE
+                """)
+                .param(id.value())
+                .query(JdbcLedgerAccountRepository::toAccount)
+                .optional()
+                .orElseThrow(() -> new AccountNotFoundException(id));
+    }
     private static LedgerAccount toAccount(ResultSet rs, int rowNum) throws SQLException {
         var ownerType = rs.getString("owner_type");
 

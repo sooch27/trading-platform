@@ -23,7 +23,7 @@ public class LedgerService {
     }
 
     @Transactional
-    public UUID post(JournalEntry entry) {
+    public UUID post(JournalEntry entry, UUID orderId){
         var ids = entry.postings().stream()
             .map(Posting::account)
             .collect(Collectors.toSet());
@@ -32,7 +32,10 @@ public class LedgerService {
 
         validator.validate(entry, accounts);
 
-        return entries.append(entry);
-
+        return entries.append(entry, orderId);
+    }
+    @Transactional
+    public UUID post(JournalEntry entry) {
+        return post(entry, null);
     }
 }
