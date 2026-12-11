@@ -5,9 +5,10 @@ definition of done. Mark the current milestone below.
 
 **Current milestone:** M1 (ledger)
 
-**Order of work:** M1 → M4 (Java), then M5-core (Go), then the rest of M5 (Kafka, protobuf,
-snapshots) to connect the two, then M6 onward. A Java and distributed systems refresher is the
-priority; Go comes after.
+**Order of work:** M1 → M4 (Java), with M5-core (Go) running alongside on its own branch, then
+the rest of M5 (Kafka, protobuf, snapshots) to connect the two, then M6 onward. A Java and
+distributed systems refresher is still the priority. The one-milestone-at-a-time rule applies
+within each track.
 
 ## Definition of done (every milestone)
 - [ ] Tests green, output shown, including at least one concurrency or failure test
